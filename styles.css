@@ -1,0 +1,376 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+
+/*-->nota:colores, fuentes y tamaños*/
+:root { 
+    --color-fondo:rgb(46, 13, 13);
+    --color-principal:#1a0000;
+    --color-acento:#ff4d4d;
+    --color-texto:#e0e0e0;
+    --fuente-base: Arial, sans-serif;
+    --negro-color:black;
+
+}
+
+
+
+
+body{
+    font-family: var(--fuente-base);
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height:1.6;
+}
+
+header {
+   
+    background: linear-gradient(-45deg, #1a0000, #330000, #4d0000, #1a0000);
+    background-size: 400% 400%;  
+    animation: gradientAnimation 20s ease infinite;
+    text-align: center;
+    padding: 30px;
+}
+header h1 {
+    font-size: 40px;
+}
+
+
+header p{
+    color: var(--color-acento)
+}
+
+
+nav{
+    background-color: var(--color-principal);
+    padding: 15px 30px;
+}
+
+
+nav ul{
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+nav a{
+    color:var(--color-texto);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.4s;
+}
+
+
+nav a:hover{
+    color:var(--color-acento);
+}
+
+
+
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;     
+  
+  text-align: center;      
+  padding: 40px 20px;
+
+  background-image:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+    url("https://ew.com/thmb/GgrHtLYv3MF6gHPVBcyMi1D_zKc=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/wv_publicity_post_launch_still_10.000001-ffa5cc749cde46289a53a6224d6453a1.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+.hero h2, .hero p {
+  max-width: 800px; 
+  margin: 0 auto;   
+  color: var(--color-texto);
+}
+
+
+
+.about{
+    padding: 60px 20px;
+    background-color: #111;
+    color:var(--color-texto);
+
+}
+
+.about h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.about-content img {
+  width: 250px;
+  border-radius: 10px;
+}
+
+
+
+.about-content p {
+  line-height: 1.6;
+}
+
+.portfolio {
+  padding: 60px 20px;
+  background-color: #0b0b0b;
+}
+
+
+.portfolio h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.portfolio-cartas {
+  max-width: 1000px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 20px;
+}
+
+.carta {
+  background-color: #1a1a1a;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s;
+  
+}
+
+.carta:hover {
+  transform: translateY(-5px);
+}
+
+
+
+.carta h3 {
+  margin-bottom: 10px;
+  color: var(--color-acento);
+}
+
+.carta p {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+
+.contact {
+  padding: 60px 20px;
+  background-color: #111;
+}
+
+.contact h2 {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.form-contacto {
+  max-width: 500px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.form-contacto label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+}
+
+.form-contacto input,
+.form-contacto textarea {
+  margin-top: 5px;
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+}
+
+.form-contacto button {
+  padding: 12px;
+  background-color: var(--color-acento);
+  color: #000;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: color 0.4s;
+}
+
+
+.form-contacto button:hover {
+  opacity: 0.8;
+}
+
+
+
+
+
+
+
+
+/*Pedi ayuda a chat gpt en lo de las estrellas, no se me ocurria nada lol*/
+.campo-calificacion {
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start; 
+}
+
+.estrellas {
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+
+.estrellas input {
+  display: none;
+}
+
+.estrellas label {
+  font-size: 30px;
+  color: gray;
+  cursor: pointer;
+}
+
+.estrellas input:checked ~ label,
+.estrellas label:hover,
+.estrellas label:hover ~ label {
+  color: gold;
+}
+
+
+
+
+
+
+
+
+
+@media(max-width: 768px) {
+  nav ul{
+    flex-direction: column;
+    align-items:center;
+  }
+
+
+  .about-content{
+    flex-direction: column;
+    text-align: center;
+
+  }
+
+  .portfolio-cartas{
+    grid-template-columns: 1fr 1fr;
+
+  }
+}
+
+
+@media(max-width: 480px){
+  .portfolio-cartas{
+    grid-template-columns: 1fr;
+
+  }
+}
+
+
+
+.footer{
+  background-color: var(--negro-color);
+  color: var(--color-texto);
+  padding:20px;
+  display:flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer p{
+  font-size: 14px;
+}
+
+.footer .social{
+  display:flex;
+  gap: 15px;
+
+}
+
+.footer .social a{
+  color:var(--color-acento);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+
+.footer .social a:hover{
+  text-decoration:underline ;
+}
+
+
+
+.carta img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover; 
+    border-radius: 10px 10px 0 0; 
+    margin-bottom: 15px;
+}
+
+
+
+
+
+@keyframes gradientAnimation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+
+
+/*iconos de la parte de abajo nota pa acordarme luego*/
+.social{
+  display: flex;
+  flex-direction:row;
+  gap: 15px;
+}
+
+.social{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color:whitesmoke;
+  font-size: 18px;
+}
+
+.social img{
+  width: 32px;
+  height:32px;
+  object-fit:contain;
+  transition: transform 0.3s ease;
+}
+
+.social a:hover img{
+  transform: scale(1.3);
+ }
